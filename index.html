@@ -4,14 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About me — capy</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <style>
+    @import url('https://googleapis.com');
+
     body {
       background-color: #0d0d0d;
       color: #e0e0e0;
-      font-family: 'Silkscreen', 'Press Start 2P', monospace;
+      font-family: 'Silkscreen', 'Press Start 2P', 'VT323', monospace;
       display: flex;
       justify-content: center;
       padding: 50px 20px 100px 20px;
@@ -81,7 +80,6 @@
       text-shadow: 0 0 8px rgba(88, 101, 242, 0.4);
     }
 
-    /* Кнопка плейлиста слева снизу */
     .fav-songs-btn {
       position: fixed;
       bottom: 20px;
@@ -103,7 +101,6 @@
       transform: translateY(-2px);
     }
 
-    /* Виджет "Сейчас играет" справа снизу */
     .now-playing {
       position: fixed;
       bottom: 20px;
@@ -121,7 +118,6 @@
       z-index: 10;
     }
 
-    /* Жёлтая подсветка Яндекса при наведении */
     .now-playing:hover {
       border-color: #FFCC00;
       background-color: #1a1a1a;
@@ -226,43 +222,62 @@
     <div class="np-info">
       <div class="np-status">
         <span class="np-dot" id="np-dot"></span>
-        <span id="np-status-text">Nothing playing</span>
+        <span id="np-status-text">Loading...</span>
       </div>
       <div class="np-title" id="np-title">—</div>
-      <div class="np-artist" id="np-artist">Spotify / Yandex Music</div>
+      <div class="np-artist" id="np-artist">Last.fm</div>
     </div>
   </a>
 
   <script>
     const LASTFM_USER = 'CAPY21';
     const LASTFM_API_KEY = '3692f0ae47b0c08af05c0ee45219ed0c';
-    const DEFAULT_COVER = 'https://placehold.co♪';
+    const DEFAULT_COVER = 'https://imgur.com/qO63YnJ';
 
     async function updateNowPlaying() {
+      const statusText = document.getElementById('np-status-text');
+      const titleEl = document.getElementById('np-title');
+      const artistEl = document.getElementById('np-artist');
+      const dot = document.getElementById('np-dot');
+
       try {
-        const url = `https://audioscrobbler.com{LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=1`;
-        const res = await fetch(url);
+        const params = new URLSearchParams({
+          method: 'user.getrecenttracks',
+          user: LASTFM_USER,
+          api_key: LASTFM_API_KEY,
+          format: 'json',
+          limit: '1'
+        });
+
+        const res = await fetch('https://audioscrobbler.com?' + params.toString());
         const data = await res.json();
-        
-        const tracks = data.recenttracks?.track;
+
+        if (data.error) {
+          statusText.textContent = 'Last.fm Error ' + data.error;
+          artistEl.textContent = data.message || 'Check privacy settings';
+          return;
+        }
+
+        const tracks = data.recenttracks && data.recenttracks.track;
         const track = Array.isArray(tracks) ? tracks.at(0) : tracks;
 
-        if (!track) return;
+        if (!track) {
+          statusText.textContent = 'No tracks yet';
+          artistEl.textContent = 'Play a song in Spotify / YM';
+          return;
+        }
 
-        const isPlaying = track['@attr']?.nowplaying === 'true';
+        const isPlaying = track['@attr'] && track['@attr'].nowplaying === 'true';
         const title = track.name || 'Unknown';
-        const artist = track.artist?.['#text'] || 'Unknown';
+        const artist = (track.artist && track.artist['#text']) || 'Unknown';
         const imgObj = Array.isArray(track.image) ? track.image.at(2) : null;
         const cover = (imgObj && imgObj['#text']) ? imgObj['#text'] : DEFAULT_COVER;
-        const trackUrl = track.url || `https://last.fm{LASTFM_USER}`;
+        const trackUrl = track.url || ('https://www.last.fm/user/' + LASTFM_USER);
 
         document.getElementById('np-widget').href = trackUrl;
         document.getElementById('np-cover').src = cover;
-        document.getElementById('np-title').textContent = title;
-        document.getElementById('np-artist').textContent = artist;
-
-        const dot = document.getElementById('np-dot');
-        const statusText = document.getElementById('np-status-text');
+        titleEl.textContent = title;
+        artistEl.textContent = artist;
 
         if (isPlaying) {
           dot.classList.add('live');
@@ -272,7 +287,8 @@
           statusText.textContent = 'Last played';
         }
       } catch (e) {
-        console.error('Ошибка загрузки трека:', e);
+        statusText.textContent = 'Connection error';
+        console.error(e);
       }
     }
 
