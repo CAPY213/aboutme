@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About me — capy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body {
       background-color: #0d0d0d;
@@ -117,12 +117,20 @@
       max-width: 280px;
       text-decoration: none;
       color: #e0e0e0;
-      transition: border-color 0.2s ease;
+      transition: all 0.2s ease;
       z-index: 10;
     }
 
+    /* Жёлтая подсветка Яндекса при наведении */
     .now-playing:hover {
-      border-color: #666;
+      border-color: #FFCC00;
+      background-color: #1a1a1a;
+      transform: translateY(-2px);
+      box-shadow: 0 0 12px rgba(255, 204, 0, 0.25);
+    }
+
+    .now-playing:hover .np-title {
+      color: #FFCC00;
     }
 
     .np-cover {
@@ -157,8 +165,8 @@
     }
 
     .np-dot.live {
-      background-color: #1DB954;
-      box-shadow: 0 0 6px #1DB954;
+      background-color: #FFCC00;
+      box-shadow: 0 0 6px #FFCC00;
       animation: pulse 1.5s infinite;
     }
 
@@ -168,6 +176,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: color 0.2s ease;
     }
 
     .np-artist {
@@ -220,7 +229,7 @@
         <span id="np-status-text">Nothing playing</span>
       </div>
       <div class="np-title" id="np-title">—</div>
-      <div class="np-artist" id="np-artist">Yandex Music</div>
+      <div class="np-artist" id="np-artist">Spotify / Yandex Music</div>
     </div>
   </a>
 
@@ -234,14 +243,17 @@
         const url = `https://audioscrobbler.com{LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=1`;
         const res = await fetch(url);
         const data = await res.json();
-        const track = data.recenttracks?.track?.[0];
+        
+        const tracks = data.recenttracks?.track;
+        const track = Array.isArray(tracks) ? tracks.at(0) : tracks;
 
         if (!track) return;
 
         const isPlaying = track['@attr']?.nowplaying === 'true';
         const title = track.name || 'Unknown';
         const artist = track.artist?.['#text'] || 'Unknown';
-        const cover = track.image?.[2]?.['#text'] || DEFAULT_COVER;
+        const imgObj = Array.isArray(track.image) ? track.image.at(2) : null;
+        const cover = (imgObj && imgObj['#text']) ? imgObj['#text'] : DEFAULT_COVER;
         const trackUrl = track.url || `https://last.fm{LASTFM_USER}`;
 
         document.getElementById('np-widget').href = trackUrl;
