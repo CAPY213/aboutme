@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About me — capy</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body {
       background-color: #0d0d0d;
@@ -212,7 +212,7 @@
   <a href="https://open.spotify.com/playlist/7p5VpLCm0bM6dbJAfK3RuB" target="_blank" class="fav-songs-btn">my fav songs</a>
 
   <!-- Живой виджет музыки -->
-  <a href="#" target="_blank" class="now-playing" id="np-widget">
+  <a href="https://last.fm" target="_blank" class="now-playing" id="np-widget">
     <img src="https://placehold.co♪" alt="cover" class="np-cover" id="np-cover">
     <div class="np-info">
       <div class="np-status">
@@ -225,13 +225,11 @@
   </a>
 
   <script>
-    // ВПИШИ СЮДА СВОИ ДАННЫЕ ОТ LAST.FM:
     const LASTFM_USER = 'CAPY21';
     const LASTFM_API_KEY = '3692f0ae47b0c08af05c0ee45219ed0c';
+    const DEFAULT_COVER = 'https://placehold.co♪';
 
     async function updateNowPlaying() {
-      if (LASTFM_USER === 'CAPY21') return;
-      
       try {
         const url = `https://audioscrobbler.com{LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=1`;
         const res = await fetch(url);
@@ -243,8 +241,8 @@
         const isPlaying = track['@attr']?.nowplaying === 'true';
         const title = track.name || 'Unknown';
         const artist = track.artist?.['#text'] || 'Unknown';
-        const cover = track.image?.[2]?.['#text'] || 'https://placehold.co♪';
-        const trackUrl = track.url || '#';
+        const cover = track.image?.[2]?.['#text'] || DEFAULT_COVER;
+        const trackUrl = track.url || `https://last.fm{LASTFM_USER}`;
 
         document.getElementById('np-widget').href = trackUrl;
         document.getElementById('np-cover').src = cover;
@@ -267,7 +265,7 @@
     }
 
     updateNowPlaying();
-    setInterval(updateNowPlaying, 15000); // Обновление каждые 15 секунд
+    setInterval(updateNowPlaying, 15000);
   </script>
 </body>
 </html>
