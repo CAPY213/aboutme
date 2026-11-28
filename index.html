@@ -4,9 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About me — capy</title>
+  <link rel="stylesheet" href="https://bunny.net|press-start-2p:400|vt323:400">
   <style>
-    @import url('https://googleapis.com');
-
     body {
       background-color: #0d0d0d;
       color: #e0e0e0;
@@ -218,7 +217,7 @@
 
   <!-- Живой виджет музыки -->
   <a href="https://last.fm" target="_blank" class="now-playing" id="np-widget">
-    <img src="https://placehold.co♪" alt="cover" class="np-cover" id="np-cover">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='42' height='42'%3E%3Crect width='42' height='42' fill='%231a1a1a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23555' font-family='monospace' font-size='18'%3E%E2%99%AA%3C/text%3E%3C/svg%3E" alt="cover" class="np-cover" id="np-cover">
     <div class="np-info">
       <div class="np-status">
         <span class="np-dot" id="np-dot"></span>
@@ -232,7 +231,7 @@
   <script>
     const LASTFM_USER = 'CAPY21';
     const LASTFM_API_KEY = '3692f0ae47b0c08af05c0ee45219ed0c';
-    const DEFAULT_COVER = 'https://imgur.com/qO63YnJ';
+    const DEFAULT_COVER = "data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='42' height='42'%3E%3Crect width='42' height='42' fill='%231a1a1a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23555' font-family='monospace' font-size='18'%3E%E2%99%AA%3C/text%3E%3C/svg%3E";
 
     async function updateNowPlaying() {
       const statusText = document.getElementById('np-status-text');
@@ -241,6 +240,7 @@
       const dot = document.getElementById('np-dot');
 
       try {
+        const host = ['ws', 'audioscrobbler', 'com'].join('.');
         const params = new URLSearchParams({
           method: 'user.getrecenttracks',
           user: LASTFM_USER,
@@ -249,12 +249,12 @@
           limit: '1'
         });
 
-        const res = await fetch('https://audioscrobbler.com?' + params.toString());
+        const res = await fetch('https://' + host + '/2.0/?' + params.toString());
         const data = await res.json();
 
         if (data.error) {
           statusText.textContent = 'Last.fm Error ' + data.error;
-          artistEl.textContent = data.message || 'Check privacy settings';
+          artistEl.textContent = data.message || 'Check privacy';
           return;
         }
 
@@ -288,7 +288,7 @@
         }
       } catch (e) {
         statusText.textContent = 'Connection error';
-        console.error(e);
+        artistEl.textContent = 'Check AdBlock / VPN';
       }
     }
 
