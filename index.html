@@ -48,15 +48,24 @@
       text-decoration: none;
       border-bottom: 1px solid #444;
       padding-bottom: 2px;
-      transition: color 0.2s, border-color 0.2s;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    .links a:hover {
-      color: #ffffff;
-      border-bottom-color: #ffffff;
+    .links a.tg:hover {
+      color: #2AABEE;
+      border-bottom-color: #2AABEE;
     }
 
-    /* Кнопка в левом нижнем углу */
+    .links a.yt:hover {
+      color: #FF4E45;
+      border-bottom-color: #FF4E45;
+    }
+
+    .links a.dc:hover {
+      color: #5865F2;
+      border-bottom-color: #5865F2;
+    }
+
     .fav-songs-btn {
       position: fixed;
       bottom: 20px;
@@ -89,9 +98,9 @@
 
     <h2>Connect</h2>
     <div class="links">
-      <a href="https://t.me/yscapy" target="_blank">Telegram / @capy213</a>
-      <a href="https://youtube.com/capy214" target="_blank">Youtube / @capy214</a>
-      <a href="https://discord.com/users/1220921269197865062" target="_blank">Discord / capy214</a>
+      <a href="https://t.me/yscapy" target="_blank" class="tg">Telegram / @capy213</a>
+      <a href="https://youtube.com" target="_blank" class="yt">Youtube / @capy214</a>
+      <a href="https://discord.com/users/1220921269197865062" target="_blank" class="dc">Discord / capy214</a>
     </div>
   </div>
 
