@@ -4,18 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About me — capy</title>
-  <style>
-    body {
-      background-color: #0d0d0d;
-      color: #e0e0e0;
-      font-family: monospace;
-      display: flex;
-      justify-content: center;
-      padding: 50px 20px;
-      margin: 0;
-    }
-
-    <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <style>
@@ -25,11 +14,11 @@
       font-family: 'Silkscreen', 'Press Start 2P', monospace;
       display: flex;
       justify-content: center;
-      padding: 50px 20px;
+      padding: 50px 20px 100px 20px;
       margin: 0;
       font-size: 14px;
     }
-    
+
     .card {
       max-width: 600px;
       width: 100%;
@@ -37,32 +26,40 @@
 
     h1 {
       color: #ffffff;
-      margin-bottom: 5px;
+      margin-bottom: 8px;
+      font-size: 24px;
     }
 
     h2 {
       color: #ffffff;
-      margin-top: 30px;
-      font-size: 1.2em;
+      margin-top: 35px;
+      font-size: 16px;
     }
 
     .subtitle {
       color: #777;
       margin-top: 0;
+      font-size: 13px;
     }
 
     p {
-      line-height: 1.6;
+      line-height: 1.7;
+    }
+
+    .see-ya {
+      color: #888;
+      margin-top: 15px;
     }
 
     .links a {
       display: inline-block;
       margin-right: 15px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       color: #888;
       text-decoration: none;
-      border-bottom: 1px solid #444;
-      padding-bottom: 2px;
+      border-bottom: 2px solid #444;
+      padding-bottom: 3px;
+      font-size: 13px;
       transition: all 0.2s ease;
     }
 
@@ -84,6 +81,7 @@
       text-shadow: 0 0 8px rgba(88, 101, 242, 0.4);
     }
 
+    /* Кнопка плейлиста слева снизу */
     .fav-songs-btn {
       position: fixed;
       bottom: 20px;
@@ -92,10 +90,10 @@
       color: #b0b0b0;
       text-decoration: none;
       padding: 10px 16px;
-      border: 1px solid #333;
-      border-radius: 6px;
-      font-size: 14px;
+      border: 2px solid #333;
+      font-size: 12px;
       transition: all 0.2s ease;
+      z-index: 10;
     }
 
     .fav-songs-btn:hover {
@@ -103,6 +101,94 @@
       border-color: #1DB954;
       background-color: #1a1a1a;
       transform: translateY(-2px);
+    }
+
+    /* Виджет "Сейчас играет" справа снизу */
+    .now-playing {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #161616;
+      border: 2px solid #333;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 280px;
+      text-decoration: none;
+      color: #e0e0e0;
+      transition: border-color 0.2s ease;
+      z-index: 10;
+    }
+
+    .now-playing:hover {
+      border-color: #666;
+    }
+
+    .np-cover {
+      width: 42px;
+      height: 42px;
+      background-color: #222;
+      border: 1px solid #444;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .np-info {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .np-status {
+      font-size: 10px;
+      color: #777;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .np-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #555;
+      display: inline-block;
+    }
+
+    .np-dot.live {
+      background-color: #1DB954;
+      box-shadow: 0 0 6px #1DB954;
+      animation: pulse 1.5s infinite;
+    }
+
+    .np-title {
+      font-size: 12px;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .np-artist {
+      font-size: 11px;
+      color: #888;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    @media (max-width: 600px) {
+      .now-playing {
+        bottom: 65px;
+        left: 20px;
+        right: auto;
+      }
     }
   </style>
 </head>
@@ -112,9 +198,10 @@
     <p class="subtitle">something very bad is gonna happen.</p>
 
     <h2>profile</h2>
-    <p>hey there, just a blud from Russia, messing around on the internet. From presonal: i play Escape From Tarkov, Garry's Mod, Osu!, CS2(sometimes). also i have Oculus Quest 2 blehh :p </p>
-    <p class="sy">see ya ig</p>
-    <h2>connect</h2>
+    <p>hey there, just a blud from Russia, messing around on the internet. From personal: i play Escape From Tarkov, Garry's Mod, Osu!, CS2(sometimes). also i have Oculus Quest 2 blehh :p</p>
+    <p class="see-ya">see ya ig</p>
+    
+    <h2>Connect</h2>
     <div class="links">
       <a href="https://t.me/yscapy" target="_blank">Telegram / @capy213</a>
       <a href="https://youtube.com/@capy214" target="_blank">Youtube / @capy214</a>
@@ -123,5 +210,64 @@
   </div>
 
   <a href="https://open.spotify.com/playlist/7p5VpLCm0bM6dbJAfK3RuB" target="_blank" class="fav-songs-btn">my fav songs</a>
+
+  <!-- Живой виджет музыки -->
+  <a href="#" target="_blank" class="now-playing" id="np-widget">
+    <img src="https://placehold.co♪" alt="cover" class="np-cover" id="np-cover">
+    <div class="np-info">
+      <div class="np-status">
+        <span class="np-dot" id="np-dot"></span>
+        <span id="np-status-text">Nothing playing</span>
+      </div>
+      <div class="np-title" id="np-title">—</div>
+      <div class="np-artist" id="np-artist">Spotify / Yandex Music</div>
+    </div>
+  </a>
+
+  <script>
+    // ВПИШИ СЮДА СВОИ ДАННЫЕ ОТ LAST.FM:
+    const LASTFM_USER = 'CAPY21';
+    const LASTFM_API_KEY = '3692f0ae47b0c08af05c0ee45219ed0c';
+
+    async function updateNowPlaying() {
+      if (LASTFM_USER === 'CAPY21') return;
+      
+      try {
+        const url = `https://audioscrobbler.com{LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=1`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const track = data.recenttracks?.track?.[0];
+
+        if (!track) return;
+
+        const isPlaying = track['@attr']?.nowplaying === 'true';
+        const title = track.name || 'Unknown';
+        const artist = track.artist?.['#text'] || 'Unknown';
+        const cover = track.image?.[2]?.['#text'] || 'https://placehold.co♪';
+        const trackUrl = track.url || '#';
+
+        document.getElementById('np-widget').href = trackUrl;
+        document.getElementById('np-cover').src = cover;
+        document.getElementById('np-title').textContent = title;
+        document.getElementById('np-artist').textContent = artist;
+
+        const dot = document.getElementById('np-dot');
+        const statusText = document.getElementById('np-status-text');
+
+        if (isPlaying) {
+          dot.classList.add('live');
+          statusText.textContent = 'Now playing';
+        } else {
+          dot.classList.remove('live');
+          statusText.textContent = 'Last played';
+        }
+      } catch (e) {
+        console.error('Ошибка загрузки трека:', e);
+      }
+    }
+
+    updateNowPlaying();
+    setInterval(updateNowPlaying, 15000); // Обновление каждые 15 секунд
+  </script>
 </body>
 </html>
