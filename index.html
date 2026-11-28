@@ -48,24 +48,29 @@
       text-decoration: none;
       border-bottom: 1px solid #444;
       padding-bottom: 2px;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      transition: all 0.2s ease;
     }
 
-    .links a.tg:hover {
+    /* Автоматическая подсветка по адресу ссылки */
+    .links a[href*="t.me"]:hover {
       color: #2AABEE;
       border-bottom-color: #2AABEE;
+      text-shadow: 0 0 8px rgba(42, 171, 238, 0.4);
     }
 
-    .links a.yt:hover {
+    .links a[href*="youtube.com"]:hover {
       color: #FF4E45;
       border-bottom-color: #FF4E45;
+      text-shadow: 0 0 8px rgba(255, 78, 69, 0.4);
     }
 
-    .links a.dc:hover {
+    .links a[href*="discord.com"]:hover {
       color: #5865F2;
       border-bottom-color: #5865F2;
+      text-shadow: 0 0 8px rgba(88, 101, 242, 0.4);
     }
 
+    /* Кнопка в левом нижнем углу */
     .fav-songs-btn {
       position: fixed;
       bottom: 20px;
@@ -98,9 +103,9 @@
 
     <h2>Connect</h2>
     <div class="links">
-      <a href="https://t.me/yscapy" target="_blank" class="tg">Telegram / @capy213</a>
-      <a href="https://youtube.com" target="_blank" class="yt">Youtube / @capy214</a>
-      <a href="https://discord.com/users/1220921269197865062" target="_blank" class="dc">Discord / capy214</a>
+      <a href="https://t.me/yscapy" target="_blank">Telegram / @capy213</a>
+      <a href="https://youtube.com/@capy214" target="_blank">Youtube / @capy214</a>
+      <a href="https://discord.com/users/1220921269197865062" target="_blank">Discord / capy214</a>
     </div>
   </div>
 
