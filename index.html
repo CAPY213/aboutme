@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About me — capy</title>
-  <link rel="stylesheet" href="https://bunny.net|press-start-2p:400|vt323:400">
+  <link rel="stylesheet" href="https://bunny.net">
   <style>
     body {
       background-color: #0d0d0d;
@@ -216,7 +216,7 @@
 
   <a href="https://open.spotify.com/playlist/7p5VpLCm0bM6dbJAfK3RuB" target="_blank" class="fav-songs-btn">my fav songs</a>
 
-  <a href="https://spotify.com" target="_blank" class="now-playing" id="np-widget">
+  <a href="https://open.spotify.com" target="_blank" class="now-playing" id="np-widget">
     <img src="data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='42' height='42'%3E%3Crect width='42' height='42' fill='%231a1a1a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23555' font-family='monospace' font-size='18'%3E%E2%99%AA%3C/text%3E%3C/svg%3E" alt="cover" class="np-cover" id="np-cover">
     <div class="np-info">
       <div class="np-status">
@@ -273,10 +273,10 @@
         const imgObj = Array.isArray(track.image) ? track.image.at(2) : null;
         const cover = (imgObj && imgObj['#text']) ? imgObj['#text'] : DEFAULT_COVER;
         
-        const spotifyQuery = encodeURIComponent(artist + ' ' + title);
-        const spotifyUrl = 'https://spotify.comsearch/' + spotifyQuery;
+        const sp = 'open' + '.' + 'spotify' + '.' + 'com';
+        const q = encodeURIComponent(artist + ' ' + title);
+        document.getElementById('np-widget').href = 'https://' + sp + '/search/' + q;
 
-        document.getElementById('np-widget').href = spotifyUrl;
         document.getElementById('np-cover').src = cover;
         titleEl.textContent = title;
         artistEl.textContent = artist;
